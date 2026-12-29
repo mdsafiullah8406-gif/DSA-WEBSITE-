@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programming Languages - AFFO DSA</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-dark: #0a0e27;
+    --bg-card: #141a3a;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a8c9;
+    --gradient-2: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    background: rgba(10, 14, 39, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 16px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+    z-index: 100;
+  }
+
+  .logo {
+    font-size: 22px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-decoration: none;
+  }
+
+  .back-btn {
+    color: #8b9dff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border: 1px solid rgba(102, 126, 234, 0.4);
+    border-radius: 8px;
+    background: rgba(102, 126, 234, 0.1);
+  }
+
+  .page-header {
+    text-align: center;
+    padding: 50px 5% 30px;
+    background: radial-gradient(circle at 50% 0%, rgba(102, 126, 234, 0.2), transparent 65%);
+  }
+
+  .page-header h1 {
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .page-header h1 span {
+    background: var(--gradient-2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .page-header p {
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 10px;
+    padding: 20px 5%;
+    overflow-x: auto;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .tab-btn {
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s;
+  }
+
+  .tab-btn.active {
+    background: var(--gradient-2);
+    color: white;
+    border-color: transparent;
+  }
+
+  .content-area {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 10px 5% 70px;
+  }
+
+  .lang-panel {
+    display: none;
+    background: var(--bg-card);
+    border: 1px solid rgba(102, 126, 234, 0.2);
+    border-radius: 16px;
+    padding: 28px;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .lang-panel.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .lang-panel h2 {
+    font-size: 26px;
+    margin-bottom: 12px;
+  }
+
+  .lang-panel p {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+  }
+
+  .topic-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 25px;
+  }
+
+  .topic-list li {
+    background: rgba(102, 126, 234, 0.1);
+    border-left: 3px solid #667eea;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+  .code-box {
+    background: #060818;
+    border: 1px solid rgba(102, 126, 234, 0.25);
+    border-radius: 10px;
+    padding: 16px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: #a5f3fc;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  .code-title {
+    font-size: 13px;
+    color: #8b9dff;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">AFFO DSA</a>
+  <a href="index.html" class="back-btn">← Home</a>
+</header>
+
+<div class="page-header">
+  <h1>Programming <span>Languages</span></h1>
+  <p>Choose a language below and start your coding journey step by step.</p>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showLang('c', this)">C</button>
+  <button class="tab-btn" onclick="showLang('cpp', this)">C++</button>
+  <button class="tab-btn" onclick="showLang('java', this)">Java</button>
+  <button class="tab-btn" onclick="showLang('python', this)">Python</button>
+  <button class="tab-btn" onclick="showLang('js', this)">JavaScript</button>
+</div>
+
+<div class="content-area">
+
+  <div id="c" class="lang-panel active">
+    <h2>🔵 C Programming</h2>
+    <p>C language programming ki neev (foundation) hai. Isse aapko memory, pointers aur basic logic strong hote hain.</p>
+    <ul class="topic-list">
+      <li>1. Introduction & Setup</li>
+      <li>2. Variables & Data Types</li>
+      <li>3. Operators & Input/Output</li>
+      <li>4. If-Else & Loops</li>
+      <li>5. Functions</li>
+      <li>6. Arrays & Strings</li>
+      <li>7. Pointers</li>
+      <li>8. Structures</li>
+    </ul>
+    <div class="code-title">First Program in C:</div>
+    <div class="code-box">#include &lt;stdio.h&gt;
+
+int main() {
+    printf("Hello, AFFO DSA!");
+    return 0;
+}</div>
+  </div>
+
+  <div id="cpp" class="lang-panel">
+    <h2>🟣 C++</h2>
+    <p>C++ C language ka advanced version hai. Isme Object-Oriented Programming (OOP) aur competitive coding ki power milti hai.</p>
+    <ul class="topic-list">
+      <li>1. Basics & Syntax</li>
+      <li>2. Input/Output (cin, cout)</li>
+      <li>3. Loops & Conditionals</li>
+      <li>4. Functions</li>
+      <li>5. OOP (Classes & Objects)</li>
+      <li>6. STL (Vector, Map)</li>
+      <li>7. Pointers & References</li>
+      <li>8. File Handling</li>
+    </ul>
+    <div class="code-title">First Program in C++:</div>
+    <div class="code-box">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Hello, AFFO DSA!";
+    return 0;
+}</div>
+  </div>
+
+  <div id="java" class="lang-panel">
+    <h2>☕ Java</h2>
+    <p>Java industry mein sabse zyada use hone wali language hai. Android apps aur enterprise software isi se bante hain.</p>
+    <ul class="topic-list">
+      <li>1. Introduction & Setup</li>
+      <li>2. Variables & Data Types</li>
+      <li>3. Control Statements</li>
+      <li>4. Loops</li>
+      <li>5. Methods</li>
+      <li>6. OOP Concepts</li>
+      <li>7. Arrays & Strings</li>
+      <li>8. Exception Handling</li>
+    </ul>
+    <div class="code-title">First Program in Java:</div>
+    <div class="code-box">public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello, AFFO DSA!");
+    }
+}</div>
+  </div>
+
+  <div id="python" class="lang-panel">
+    <h2>🐍 Python</h2>
+    <p>Python sabse aasan language hai beginners ke liye. Iski syntax simple hai, isliye coding jaldi samajh aati hai.</p>
+    <ul class="topic-list">
+      <li>1. Introduction & Setup</li>
+      <li>2. Variables & Data Types</li>
+      <li>3. Input & Print</li>
+      <li>4. If-Else & Loops</li>
+      <li>5. Functions</li>
+      <li>6. Lists & Dictionaries</li>
+      <li>7. OOP in Python</li>
+      <li>8. File Handling</li>
+    </ul>
+    <div class="code-title">First Program in Python:</div>
+    <div class="code-box">print("Hello, AFFO DSA!")</div>
+  </div>
+
+  <div id="js" class="lang-panel">
+    <h2>⚡ JavaScript</h2>
+    <p>JavaScript web development ki jaan hai. Isse aap websites ko interactive aur dynamic bana sakte hain.</p>
+    <ul class="topic-list">
+      <li>1. Introduction & Setup</li>
+      <li>2. Variables (let, const)</li>
+      <li>3. Data Types & Operators</li>
+      <li>4. Functions</li>
+      <li>5. Arrays & Objects</li>
+      <li>6. DOM Manipulation</li>
+      <li>7. Events</li>
+      <li>8. ES6 Features</li>
+    </ul>
+    <div class="code-title">First Program in JavaScript:</div>
+    <div class="code-box">console.log("Hello, AFFO DSA!");</div>
+  </div>
+
+</div>
+
+<script>
+  function showLang(id, btn) {
+    document.querySelectorAll('.lang-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
